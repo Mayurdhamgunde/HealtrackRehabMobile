@@ -36,6 +36,10 @@
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
+	<key>NSCameraUsageDescription</key>
+	<string>Allow HealTrack Rehab to access your camera to capture patient identification photos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Allow HealTrack Rehab to access your photo library to select patient identification photos.</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

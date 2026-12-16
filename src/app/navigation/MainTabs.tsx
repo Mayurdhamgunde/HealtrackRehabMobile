@@ -8,7 +8,6 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import HomeScreen from '@/features/dashboard/screens/HomeScreen';
 import AppointmentsScreen from '@/features/appointments/screens/AppointmentsScreen';
 import PatientsScreen from '@/features/patients/screens/PatientsScreen';
-import AddPatientScreen from '@/features/patients/screens/AddPatientScreen';
 import ConnectScreen from '@/features/connect/screens/ConnectScreen';
 import ProfileScreen from '@/features/profile/screens/ProfileScreen';
 import type {MainTabParamList} from './types';
@@ -31,31 +30,21 @@ function HomeTabIcon({color, focused}: TabIconProps) {
   );
 }
 
-function AppointmentsTabIcon({color, focused}: TabIconProps) {
+function SessionsTabIcon({color, focused}: TabIconProps) {
   return (
     <Icon
       name={focused ? 'calendar-month' : 'calendar-month-outline'}
-      size={24}
+      size={25}
       color={color}
     />
   );
 }
 
-function SearchTabIcon({color, focused}: TabIconProps) {
+function PatientsTabIcon({color, focused}: TabIconProps) {
   return (
     <Icon
-      name={focused ? 'magnify' : 'magnify'}
+      name={focused ? 'account-group' : 'account-group-outline'}
       size={26}
-      color={color}
-    />
-  );
-}
-
-function AddPatientTabIcon({color, focused}: TabIconProps) {
-  return (
-    <Icon
-      name={focused ? 'account-plus' : 'account-plus-outline'}
-      size={24}
       color={color}
     />
   );
@@ -84,7 +73,7 @@ function ProfileTabIcon({color, focused}: TabIconProps) {
 function HealTrackTabBar({state, descriptors, navigation, insets}: BottomTabBarProps) {
   return (
     <View style={styles.container}>
-      {/* ── White Tab Bar (Exact 60dp height with 6 evenly spaced icons) ── */}
+      {/* ── White Tab Bar (Exact 60dp height with 5 evenly spaced icons) ── */}
       <View style={styles.tabRow}>
         {state.routes.map((route, index) => {
           const {options} = descriptors[route.key];
@@ -149,33 +138,27 @@ export default function MainTabs() {
         component={HomeScreen}
         options={{
           tabBarIcon: HomeTabIcon,
+          tabBarAccessibilityLabel: 'Home',
         }}
       />
 
-      {/* 2. Appointments / Calendar */}
+      {/* 2. Sessions (All Sessions & My Sessions) */}
       <Tab.Screen
-        name="Appointments"
+        name="Sessions"
         component={AppointmentsScreen}
         options={{
-          tabBarIcon: AppointmentsTabIcon,
+          tabBarIcon: SessionsTabIcon,
+          tabBarAccessibilityLabel: 'Sessions',
         }}
       />
 
-      {/* 3. Search / All Patients */}
+      {/* 3. Patients (Unified Patients Hub) */}
       <Tab.Screen
-        name="SearchPatients"
+        name="Patients"
         component={PatientsScreen}
         options={{
-          tabBarIcon: SearchTabIcon,
-        }}
-      />
-
-      {/* 4. Add Patient */}
-      <Tab.Screen
-        name="AddPatient"
-        component={AddPatientScreen}
-        options={{
-          tabBarIcon: AddPatientTabIcon,
+          tabBarIcon: PatientsTabIcon,
+          tabBarAccessibilityLabel: 'Patients',
         }}
       />
 

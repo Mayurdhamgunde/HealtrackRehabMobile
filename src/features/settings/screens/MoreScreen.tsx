@@ -7,6 +7,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import AppText from '@/components/common/AppText';
 import Avatar from '@/components/common/Avatar';
 import Badge from '@/components/common/Badge';
@@ -27,56 +28,154 @@ interface MenuItem {
 
 const MENU_ITEMS: MenuItem[] = [
   {
-    id: 'profile',
-    title: 'Staff Profile',
-    subtitle: 'Name, specialty & credentials',
-    iconBg: '#E3F3F6',
-    iconLetter: 'P',
-  },
-  {
-    id: 'notifications',
-    title: 'Notifications',
-    subtitle: 'Alerts for sessions & patient check-ins',
-    iconBg: '#FFF4E0',
-    iconLetter: 'N',
-  },
-  {
     id: 'clinic',
-    title: 'Clinic Administration',
-    subtitle: 'Department configs & staff permissions',
-    iconBg: '#EDE7F6',
-    iconLetter: 'C',
+    title: 'Organization & Campuses',
+    subtitle: 'Clinic profile, registration & physical branches',
+    iconBg: '#E0F2F1',
+    iconLetter: 'O',
+  },
+  {
+    id: 'analytics',
+    title: 'Clinical Performance Reports',
+    subtitle: 'Dropout rates, completion metrics & demographics',
+    iconBg: '#E3F3F6',
+    iconLetter: 'R',
+  },
+  {
+    id: 'packages',
+    title: 'Patient Packages',
+    subtitle: 'Assigned patient packages, charges & templates',
+    iconBg: '#E0F2F1',
+    iconLetter: '₹',
     adminOnly: true,
   },
   {
-    id: 'help',
-    title: 'Help & Clinical Guidelines',
-    subtitle: 'Documentation, protocols & FAQs',
-    iconBg: '#E8F5E9',
-    iconLetter: '?',
+    id: 'payments',
+    title: 'Payments & Register',
+    subtitle: 'Centre collections, payment register, receipts & ledgers',
+    iconBg: '#E0F2F1',
+    iconLetter: '₹',
+    adminOnly: true,
   },
   {
-    id: 'privacy',
-    title: 'Privacy & Security',
-    subtitle: 'Data protection & compliance policies',
+    id: 'plans',
+    title: 'Active Rehabilitation Plans',
+    subtitle: 'Progress timelines & patient recovery tracks',
+    iconBg: '#FFF4E0',
+    iconLetter: 'P',
+  },
+  {
+    id: 'medicationround',
+    title: 'Medication Round',
+    subtitle: 'Daily dose administration & round tracking',
+    iconBg: '#E0F2F5',
+    iconLetter: 'D',
+  },
+  {
+    id: 'followups',
+    title: 'Follow-ups',
+    subtitle: 'My & clinic follow-ups, risk status & Excel exports',
+    iconBg: '#E6F4EA',
+    iconLetter: 'F',
+  },
+  {
+    id: 'sessions',
+    title: 'Sessions (All & My Sessions)',
+    subtitle: 'Clinic multi-day schedule & today appointments',
     iconBg: '#E0F2F1',
     iconLetter: 'S',
   },
   {
-    id: 'about',
-    title: 'About Healtrack Rehab',
-    subtitle: 'Version 1.0.0 · Build 88',
+    id: 'medicines',
+    title: 'Medicines & Formulary',
+    subtitle: 'Pharmacy master list & prescription templates',
+    iconBg: '#EDE7F6',
+    iconLetter: 'M',
+  },
+  {
+    id: 'groups',
+    title: 'Group & Lecture Therapy',
+    subtitle: 'Curriculum lectures, attendance & recovery circles',
+    iconBg: '#E8F5E9',
+    iconLetter: 'G',
+  },
+  {
+    id: 'assessments',
+    title: 'Clinical Protocols & Assessments',
+    subtitle: 'Form builder evaluations & intake history',
+    iconBg: '#F3E5F5',
+    iconLetter: 'A',
+  },
+  {
+    id: 'notifications',
+    title: 'Notifications & Alerts',
+    subtitle: 'Clinical milestones & admission notices',
+    iconBg: '#FFF8E1',
+    iconLetter: 'N',
+  },
+  {
+    id: 'userlogs',
+    title: 'Staff Activity Audit Logs',
+    subtitle: 'Security, compliance & operational timestamps',
     iconBg: '#ECEFF1',
-    iconLetter: 'i',
+    iconLetter: 'L',
+    adminOnly: true,
   },
 ];
 
 export default function MoreScreen() {
+  const navigation = useNavigation<any>();
   const dispatch = useAppDispatch();
   const user = useAppSelector(state => state.session.user);
 
   const handleMenuPress = (item: MenuItem) => {
-    Alert.alert(item.title, `${item.subtitle}\n(Feature available in demo preview)`);
+    switch (item.id) {
+      case 'clinic':
+        navigation.navigate('OrganizationSettings');
+        break;
+      case 'analytics':
+        navigation.navigate('ClinicalAnalytics');
+        break;
+      case 'packages':
+        navigation.navigate('Packages');
+        break;
+      case 'payments':
+        navigation.navigate('PatientPayment');
+        break;
+      case 'plans':
+        navigation.navigate('ActivePlans');
+        break;
+      case 'medicationround':
+        navigation.navigate('MedicationRound');
+        break;
+      case 'followups':
+        navigation.navigate('Followups');
+        break;
+      case 'sessions':
+        navigation.navigate('Main', {
+          screen: 'Sessions',
+          params: {initialTab: 'all'},
+        });
+        break;
+      case 'medicines':
+        navigation.navigate('MedicinesHub');
+        break;
+      case 'groups':
+        navigation.navigate('GroupsHub');
+        break;
+      case 'assessments':
+        navigation.navigate('AssessmentsList');
+        break;
+      case 'notifications':
+        navigation.navigate('Notifications');
+        break;
+      case 'userlogs':
+        navigation.navigate('UserLogs');
+        break;
+      default:
+        Alert.alert(item.title, `${item.subtitle}\nHealtrack Rehab Mobile v1.0`);
+        break;
+    }
   };
 
   const handleSignOut = () => {
